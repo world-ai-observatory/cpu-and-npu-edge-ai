@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "CPU & NPU Edge AI Directory — Zero-GPU-Tax Runtimes, Quantized Models & Sub-50W Benchmarks"
+message: "If you cite this open directory, dataset, or empirical ledger in journalism, research, or policy reports, please cite it using the metadata below."
+type: dataset
+authors:
+  - name: "World AI Observatory"
+repository-code: "https://github.com/world-ai-observatory/cpu-and-npu-edge-ai"
+url: "https://world-ai-observatory.github.io/cpu-and-npu-edge-ai/"
+license: CC-BY-4.0
+version: "2026.12"
+date-released: "2026-12-06"
+keywords:
+  - "CPU AI inference"
+  - "NPU benchmarks"
+  - "ONNX Runtime DirectML"
+  - "OpenVINO"
+  - "GLiNER CPU"
+  - "edge AI wattage"

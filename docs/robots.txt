@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://world-ai-observatory.github.io/cpu-and-npu-edge-ai/sitemap.xml

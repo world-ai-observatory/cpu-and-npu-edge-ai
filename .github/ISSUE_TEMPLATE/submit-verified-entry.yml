@@ -1,0 +1,17 @@
+name: "➕ Submit a Verified Entry to cpu-and-npu-edge-ai"
+description: "Propose an open-source project, model, runtime, or benchmark with verifiable specs."
+title: "[Submission]: "
+labels: ["submission", "verification"]
+body:
+  - type: input
+    id: project_name
+    attributes:
+      label: Project / Model / Runtime Name & Official URL
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Technical Verification (Offline/Telemetry Proof or CPU/NPU RAM & Wattage)
+    validations:
+      required: true
