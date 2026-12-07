@@ -5,7 +5,7 @@ type: dataset
 authors:
   - name: "World AI Observatory"
 repository-code: "https://github.com/world-ai-observatory/cpu-and-npu-edge-ai"
-url: "https://world-ai-observatory.github.io/cpu-and-npu-edge-ai/"
+url: "https://github.com/world-ai-observatory/cpu-and-npu-edge-ai"
 license: CC-BY-4.0
 version: "2026.12"
 date-released: "2026-12-06"
