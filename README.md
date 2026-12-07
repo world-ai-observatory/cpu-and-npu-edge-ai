@@ -1,9 +1,9 @@
 # Awesome CPU & NPU Edge AI — The Zero-GPU-Tax Directory (`2027` Edition) [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-Curated benchmark & engineering directory of **CPU-Native Engines, Laptop NPU Runtimes (`DirectML`, `OpenVINO`, `XDNA`, `QNN`, `CoreML`), Quantized `INT4/INT8/1.58-bit` Models, Zero-Synthesis Perception (`GLiNER`), and Sub-50W Neuromorphic / Edge Silicon (`AI 3.0` & `AI 4.0`)** that eliminate the `700W` `$30,000` GPU tax.
+Curated benchmark & engineering directory of **CPU-Native Engines, Laptop NPU Runtimes (`DirectML`, `OpenVINO`, `XDNA`, `QNN`, `CoreML`), Quantized `INT4/INT8/1.58-bit` Models, Tabular & Document Layout Engines (`TabPFN`, `Docling`), and Sub-50W Neuromorphic / Edge Silicon (`AI 3.0` & `AI 4.0`)** that eliminate the `700W` `$30,000` GPU tax.
 
 > **⚡ Empirical Reality Check:**
-> - An `INT8 ONNX` bidirectional entity model (`GLiNER`) + symbolic rule engine processes **`22.0 ms/doc` mean (`45.5 docs/sec` single-thread / `148,085 docs/hr` 3-thread JVM) on a standard CPU** with zero generative hallucination ([ypipe/gliner-neuro-symbolic-extractor](https://huggingface.co/ypipe/gliner-neuro-symbolic-extractor)).
+> - Compact `INT8 ONNX` & `Q4` sub-1B local models (`Qwen 0.8B`, `Model2Vec`, `BitNet.cpp`) paired with a deterministic CPU symbolic manifold execute multi-step enterprise reasoning and document extraction in **milliseconds on standard laptop/server CPUs (`15W–45W`)** with zero cloud GPU dependency.
 > - A modern laptop NPU (`40–50 TOPS`) executes `ONNX Runtime + DirectML / OpenVINO` from **Java** or C++ at **`3W–8W`**, whereas brute-force CPU/GPU loops drain `45W–120W` ([Read: Java vs. Python Enterprise NPU, DirectML, OpenVINO & llama.cpp Benchmark](https://www.iunera.com/kraken/neuro-symbolic-ai/asymmetric-neuro-symbolic-ai-architecture-cpus/)).
 
 ---
@@ -22,7 +22,7 @@ Does your library, small model, quantization tool, or hardware accelerator run c
 
 ---
 
-## Verified CPU, NPU & Sub-50W Edge Stack (`24` Audited Entries — Open for PRs)
+## Verified CPU, NPU & Sub-50W Edge Stack (`23` Audited Entries — Open for PRs)
 
 - **Raw Hardware & Wattage CSV:** [data/cpu-and-npu-edge-ai.csv](data/cpu-and-npu-edge-ai.csv)
 
@@ -30,11 +30,10 @@ Does your library, small model, quantization tool, or hardware accelerator run c
 
 | Project / Silicon | Maintainer / Repo | Target Silicon (`CPU` · `NPU` · `ASIC`) | Memory / Size | Power Draw (`Watts`) | Language / Runtime | Verified Efficiency & Why It Wins |
 | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
-| **[GLiNER (INT8 ONNX Zero-Shot NER)](https://github.com/urchade/GLiNER)** | [GitHub urchade/GLiNER (4.5k+★)](https://github.com/urchade/GLiNER) · [@urchade_z](https://x.com/urchade_z) | Any AVX2 / ARM NEON CPU or NPU (`ONNX`) | `150–600 MB` RAM | `5W–25W` CPU | Python / ONNX Runtime (`Java`/`Rust`/`JS`) | Bidirectional encoder ([ypipe/gliner-neuro-symbolic-extractor](https://huggingface.co/ypipe/gliner-neuro-symbolic-extractor)) extracting structured entities at **`22.0 ms/doc` mean (`45.5 docs/sec` single-thread / `148,085 docs/hr` 3-thread JVM) on CPU** with zero generative hallucination! |
 | **[TabPFN v2 (PriorLabs)](https://github.com/PriorLabs/TabPFN)** | [GitHub PriorLabs/TabPFN](https://github.com/PriorLabs/TabPFN) · [@fhutter](https://x.com/fhutter) | CPU (Small Tables) / Laptop GPU / NPU | `<1 GB` Model | `15W–35W` | Python / PyTorch / ONNX-ready | Instant single-forward-pass tabular predictions outperforming hours of AutoML tuning on structured enterprise spreadsheets. |
 | **[SentenceTransformers & Static Embeddings (Model2Vec)](https://sbert.net/)** | [GitHub UKPLab/sentence-transformers](https://github.com/UKPLab/sentence-transformers) · [@tomaarsen](https://x.com/tomaarsen) | Pure Laptop/Server CPU (`ONNX` / `OpenVINO`) | `30 MB–400 MB` | `<15W` CPU | Python / ONNX | `Static Embeddings` & `INT8` quantized `OpenVINO` backends run **`10x–400x` faster on CPU** without touching a GPU! |
 | **[PaddleOCR & Docling (CPU Document Layout)](https://github.com/DS4SD/docling)** | [GitHub DS4SD/docling](https://github.com/DS4SD/docling) · [GitHub PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | x86 AVX2 / Apple Silicon / ARM CPU | `200 MB–1.2 GB` | `15W–35W` | Python / C++ / ONNX | Sub-second deterministic table, PDF layout, and multilingual OCR extraction on standard office laptops. |
-| **[YPipe Manifold Engine](https://ypipe.com/)** | [@iuneracom](https://x.com/iuneracom) · [Kraken Blog](https://www.iunera.com/kraken/) · [INT8 Extractor](https://huggingface.co/ypipe/gliner-neuro-symbolic-extractor) | x86 / ARM CPU + ONNX / NPU + Local SLM | `2–8 GB` RAM | `15W–45W` Laptop/Server CPU | `Java` / JVM + Native Polyglot | Pairs compact `INT8 ONNX` encoders (`22.0 ms/doc` mean on CPU) with symbolic ontology rules (`KnowledgePipes`) for low-wattage on-premise execution. |
+| **[YPipe Manifold Engine](https://ypipe.com/)** | [@iuneracom](https://x.com/iuneracom) · [Kraken Blog](https://www.iunera.com/kraken/) | x86 / ARM CPU + ONNX / NPU + Local SLM | `2–8 GB` RAM | `15W–45W` Laptop/Server CPU | `Java` / JVM + Native Polyglot | Pairs compact `INT8 ONNX` & `GGUF` sub-1B local models with deterministic symbolic ontology rules (`KnowledgePipes` / `SmartPipes`) for low-wattage on-premise execution. |
 | **[MOA & River (Continuous Stream ML)](https://github.com/Waikato/moa)** | [GitHub Waikato/moa](https://github.com/Waikato/moa) · [@abifet](https://www.linkedin.com/in/abifet/) | Any Microcontroller / JVM Server CPU | `<50 MB` RAM | `1W–15W` | `Java` (`MOA`) / Python (`River`) | Learns online from millions of IoT/financial events in megabytes of RAM without batch GPU retraining. |
 
 ### 2. Laptop NPU & Cross-Vendor Hardware Runtimes
@@ -76,7 +75,7 @@ Does your library, small model, quantization tool, or hardware accelerator run c
 
 | Workload (`IF`) | Optimal Zero-GPU-Tax Stack (`THEN`) |
 | :--- | :--- |
-| **`IF`** extracting entities, clauses, or rules from enterprise documents (`>20 docs/sec`) | **`THEN`** run **`INT8 ONNX GLiNER` + `Docling` / symbolic rule engines** (e.g., `Outlines` or [YPipe](https://ypipe.com/)) on standard server/laptop CPUs (`<1 GB` RAM, `0%` generative hallucination). |
+| **`IF`** extracting structured layouts, clauses, or rules from enterprise documents (`>20 docs/sec`) | **`THEN`** run **`Docling` + grammar-constrained `ONNX` / `GGUF` encoders & symbolic rule engines** (e.g., `Outlines` or [YPipe](https://ypipe.com/)) on standard server/laptop CPUs (`<2 GB` RAM, deterministic schema validation). |
 | **`IF`** deploying desktop AI across `10,000` corporate Windows/Linux laptops (`Intel` / `AMD` / `Snapdragon`) | **`THEN`** ship **Java / C# + `ONNX Runtime` (`DirectML` / `OpenVINO`)** utilizing the built-in `40+ TOPS` NPU (`<8W`) without `4 GB` Python/CUDA driver conflicts. |
 | **`IF`** analyzing structured ERP, clinical, or IoT sensor tables (`<10k` rows) | **`THEN`** use **`TabPFN v2`** or **`MOA`/`River`** online stream learners rather than serializing numbers into text tokens. |
 | **`IF`** running `24/7` physical factory vision or autonomous drones under strict thermal caps | **`THEN`** pair `YOLOv9`/`SmolVLM` with **`2.5W–15W` dataflow/neuromorphic silicon** (`Hailo-8/10H`, `Axelera Metis`, `SpiNNaker2`, `Akida`). |
@@ -95,7 +94,7 @@ Does your library, small model, quantization tool, or hardware accelerator run c
 
 - **[ONNX Runtime Quantization & Hardware Execution Providers (DirectML, OpenVINO, QNN)](https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html)** — INT8/INT4 operator fusion across laptop NPUs and commodity x86/ARM CPUs.
 - **[Hollmann et al. (Nature, 2025) — TabPFN: Accurate Predictions on Small Data in a Second](https://github.com/PriorLabs/TabPFN)** — In-context tabular foundation model outperforming giant LLMs on structured tables without GPU clusters.
-- **[Zaratiana et al. (NAACL 2024) — GLiNER: Generalist Model for Named Entity Recognition](https://arxiv.org/abs/2311.08526)** — Single-pass bidirectional span extraction running in milliseconds on CPU.
+- **[Ma et al. (arXiv:2402.17764) — The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits (`BitNet b1.58`)](https://arxiv.org/abs/2402.17764)** — Ternary `{-1, 0, +1}` integer-addition kernels cutting CPU inference energy by `55%–82%`.
 - **[Asymmetric Neuro-Symbolic AI Architecture on Commodity CPUs](https://www.iunera.com/kraken/neuro-symbolic-ai/asymmetric-neuro-symbolic-ai-architecture-cpus/)** — Decoupling sub-billion-parameter neural perception from deterministic microsecond CPU logic solvers.
 - **[Benchmarking Sub-1B Quantized Models + Symbolic Manifolds on Laptop CPUs](https://www.iunera.com/kraken/machine-learning-ai/rethink-local-ai-intel-core-800m-ypipe-manifold-engine-enterprise-reasoning/)** — Empirical latency, RAM, and multi-step tool-chain accuracy on standard Intel Core / business laptops.
 - **[Zero-GPU-Tax Local Neuro-Symbolic Engine (YPipe)](https://ypipe.com/)** — Cross-platform CPU/NPU inference host pairing llama.cpp and ONNX symbolizers with deterministic verification.
