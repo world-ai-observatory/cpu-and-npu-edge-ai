@@ -4,7 +4,7 @@ Curated benchmark & engineering directory of **CPU-Native Engines, Laptop NPU Ru
 
 > **⚡ Empirical Reality Check:**
 > - An `INT8 ONNX` bidirectional entity model (`GLiNER`) + symbolic rule engine processes **`22.0 ms/doc` mean (`45.5 docs/sec` single-thread / `148,085 docs/hr` 3-thread JVM) on a standard CPU** with zero generative hallucination ([ypipe/gliner-neuro-symbolic-extractor](https://huggingface.co/ypipe/gliner-neuro-symbolic-extractor)).
-> - A modern laptop NPU (`40–50 TOPS`) executes `ONNX Runtime + DirectML / OpenVINO` from **Java** or C++ at **`3W–8W`**, whereas brute-force CPU/GPU loops drain `45W–120W` ([Read: Java vs. Python Enterprise NPU, DirectML, OpenVINO & llama.cpp Benchmark](https://www.iunera.com/kraken/java-vs-python-enterprise-ai-npu-directml-openvino-cuda-llamacpp/)).
+> - A modern laptop NPU (`40–50 TOPS`) executes `ONNX Runtime + DirectML / OpenVINO` from **Java** or C++ at **`3W–8W`**, whereas brute-force CPU/GPU loops drain `45W–120W` ([Read: Java vs. Python Enterprise NPU, DirectML, OpenVINO & llama.cpp Benchmark](https://www.iunera.com/kraken/neuro-symbolic-ai/asymmetric-neuro-symbolic-ai-architecture-cpus/)).
 
 ---
 
@@ -41,7 +41,7 @@ Does your library, small model, quantization tool, or hardware accelerator run c
 
 | Project / Silicon | Maintainer / Repo | Target Silicon (`CPU` · `NPU` · `ASIC`) | Memory / Size | Power Draw (`Watts`) | Language / Runtime | Verified Efficiency & Why It Wins |
 | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
-| **[ONNX Runtime (DirectML + OpenVINO + QNN + CoreML)](https://onnxruntime.ai/)** | [GitHub microsoft/onnxruntime (16k+★)](https://github.com/microsoft/onnxruntime) · [Java vs Python NPU Audit](https://www.iunera.com/kraken/java-vs-python-enterprise-ai-npu-directml-openvino-cuda-llamacpp/) | Windows `DirectML` NPU/GPU, Intel `OpenVINO`, AMD `VitisAI`, Qualcomm `QNN`, Apple `CoreML` | `<100 MB` Runtime | `3W–15W` NPU Offload | `Java` (`Maven` JAR!) / C# / C++ / Rust / Python | Single graph binary unlocking Windows Copilot+ NPUs (`40–50 TOPS` at `<8W` battery draw) cleanly from enterprise **Java** (`onnxruntime` Maven artifact) without `4 GB` CUDA driver hell. |
+| **[ONNX Runtime (DirectML + OpenVINO + QNN + CoreML)](https://onnxruntime.ai/)** | [GitHub microsoft/onnxruntime (16k+★)](https://github.com/microsoft/onnxruntime) · [Java vs Python NPU Audit](https://www.iunera.com/kraken/neuro-symbolic-ai/asymmetric-neuro-symbolic-ai-architecture-cpus/) | Windows `DirectML` NPU/GPU, Intel `OpenVINO`, AMD `VitisAI`, Qualcomm `QNN`, Apple `CoreML` | `<100 MB` Runtime | `3W–15W` NPU Offload | `Java` (`Maven` JAR!) / C# / C++ / Rust / Python | Single graph binary unlocking Windows Copilot+ NPUs (`40–50 TOPS` at `<8W` battery draw) cleanly from enterprise **Java** (`onnxruntime` Maven artifact) without `4 GB` CUDA driver hell. |
 | **[OpenVINO Toolkit (Intel CPU / Arc iGPU / Lunar Lake NPU)](https://github.com/openvinotoolkit/openvino)** | [GitHub openvinotoolkit/openvino (8k+★)](https://github.com/openvinotoolkit/openvino) | Intel Xeon `AMX`, Core Ultra NPU (`48 TOPS`), ARM | `Zero-Copy Shared RAM` | `5W–28W` Thin-and-Light | C++ / `Java` Bindings / Python / GenAI API | Delivers dramatic `INT4`/`INT8` speedup on standard corporate Dell/Lenovo/HP Intel laptops with zero discrete GPU. |
 | **[llama.cpp & ggml](https://github.com/ggml-org/llama.cpp)** | [GitHub ggml-org/llama.cpp (75k+★)](https://github.com/ggml-org/llama.cpp) · [@ggerganov](https://x.com/ggerganov) | AVX-512, ARM NEON/KleidiAI, Apple Metal, Vulkan, SYCL | `0.5 GB–16 GB` GGUF | `20W–65W` CPU/iGPU | Pure C/C++ (JVM/Rust/Go wrappers) | Gold standard for `Q4_K_M` / `IQ4_XS` quantized LLM token generation on unified-memory laptops; higher watt draw than NPU `DirectML` on sustained battery workloads. |
 | **[BitNet.cpp (1.58-bit Ternary CPU Inference)](https://github.com/microsoft/BitNet)** | [GitHub microsoft/BitNet (18k+★)](https://github.com/microsoft/BitNet) | x86 AVX2 & ARM CPUs (Zero Floating-Point Multiply!) | `~0.4 GB` (`2B` Model) | `55%–82%` Less CPU Energy | C++ / Lookup-Table (`TL1`/`TL2`) Kernels | Replaces matrix multiplications with pure integer additions (`{-1, 0, +1}`), running `100B` ternary models on a single CPU at human reading speed! |
@@ -88,3 +88,14 @@ Does your library, small model, quantization tool, or hardware accelerator run c
 - 🌟 **[Global AI Voices — Country-by-Country Builders, Researchers & Predictions Ledger](https://github.com/world-ai-observatory/global-ai-voices)**
 - 📊 **[Global 51-Country + EU-27 AI Capability & Human-AI Reinforcement Scorecard](https://github.com/world-ai-observatory/global-ai-nations-scorecard)**
 - 📄 **License:** Open Community Directory (CC BY 4.0) — Pull Requests Welcome via [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+## Selected Literature on CPU/NPU Quantization & Sub-1B Hybrid Inference
+
+- **[ONNX Runtime Quantization & Hardware Execution Providers (DirectML, OpenVINO, QNN)](https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html)** — INT8/INT4 operator fusion across laptop NPUs and commodity x86/ARM CPUs.
+- **[Hollmann et al. (Nature, 2025) — TabPFN: Accurate Predictions on Small Data in a Second](https://github.com/PriorLabs/TabPFN)** — In-context tabular foundation model outperforming giant LLMs on structured tables without GPU clusters.
+- **[Zaratiana et al. (NAACL 2024) — GLiNER: Generalist Model for Named Entity Recognition](https://arxiv.org/abs/2311.08526)** — Single-pass bidirectional span extraction running in milliseconds on CPU.
+- **[Asymmetric Neuro-Symbolic AI Architecture on Commodity CPUs](https://www.iunera.com/kraken/neuro-symbolic-ai/asymmetric-neuro-symbolic-ai-architecture-cpus/)** — Decoupling sub-billion-parameter neural perception from deterministic microsecond CPU logic solvers.
+- **[Benchmarking Sub-1B Quantized Models + Symbolic Manifolds on Laptop CPUs](https://www.iunera.com/kraken/machine-learning-ai/rethink-local-ai-intel-core-800m-ypipe-manifold-engine-enterprise-reasoning/)** — Empirical latency, RAM, and multi-step tool-chain accuracy on standard Intel Core / business laptops.
+- **[Zero-GPU-Tax Local Neuro-Symbolic Engine (YPipe)](https://ypipe.com/)** — Cross-platform CPU/NPU inference host pairing llama.cpp and ONNX symbolizers with deterministic verification.
